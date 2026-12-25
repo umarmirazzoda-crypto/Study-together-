@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Together: вы мне, я вам</title>
+<meta name="claude:search" content="Сайт платформы взаимного обучения Study Together. Посетитель выбирает, чему может научить и чему хочет научиться, и видит демо-партнёра, три шага, карту навыков и примеры пар. Крупная русская типографика, кобальтовый и томатный цвета.">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2c14e;--ink:#17141f;--a:#1d35c9;--b:#d42a2f;--v:#4c1f7a;--card:#fff3d1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141218;--ink:#f3f1ec;--card:#141218;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141218;--ink:#f3f1ec;--card:#141218;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.5 "Golos Text",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;gap:1rem;padding:1rem 4vw;font-weight:600}
+main{position:relative;min-height:calc(100vh - 56px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;column-gap:8vw;overflow:hidden}
+.paint{position:absolute;inset:0;isolation:isolate;pointer-events:none}
+.paint i{position:absolute;top:0;bottom:0;width:50%;will-change:transform}
+.paint i:first-child{left:0;background:var(--a);transform-origin:left}
+.paint i:last-child{right:0;background:var(--b);transform-origin:right}
+.paint::after{content:"";position:absolute;top:0;bottom:0;left:39%;width:22%;background:var(--v);transform:scaleX(0);transition:transform 1.1s cubic-bezier(.8,0,.2,1)}
+.paint.met::after{transform:scaleX(1)}
+fieldset{position:relative;border:0;min-width:0;padding:5vh 4vw 3vh;color:#fff}
+legend{float:left;width:100%;font:clamp(2rem,5.4vw,5rem)/1.05 "Dela Gothic One",Impact,sans-serif}
+.blank{clear:both;display:block;min-height:2.6em;padding-top:.3em;font:clamp(1.4rem,2.8vw,2.6rem)/1.2 "Dela Gothic One",Impact,sans-serif;overflow-wrap:anywhere}
+.blank span{display:inline-block;border-bottom:4px solid}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:.65rem 1.1rem;border:2px solid #fff;border-radius:99px;font-weight:600;transition:background .2s,color .2s,transform .2s}
+.chips label:hover span{transform:translateY(-3px)}
+.chips input:checked+span{background:#fff;color:#24101c}
+.chips input:focus-visible+span{outline:3px solid #ffd84d;outline-offset:3px}
+.chips input:disabled+span{opacity:.35;cursor:not-allowed;transform:none}
+.meet{position:relative;grid-column:1/-1;align-self:end;justify-self:center;width:min(92%,640px);margin:2vh 0 4vh;padding:1.6rem 2rem;background:var(--card);color:var(--ink);border-radius:2rem 2rem 2rem .3rem;text-align:center}
+.meet strong{display:block;font:clamp(1.3rem,2.4vw,2rem)/1.25 "Dela Gothic One",Impact,sans-serif;margin-bottom:.6rem}
+.meet small{display:block;opacity:.75}
+.fly{position:fixed;z-index:9;font-weight:600;color:#fff;background:var(--ink);padding:.3rem .8rem;border-radius:99px;pointer-events:none}
+@media (max-width:760px){
+ main{display:flex;flex-direction:column}
+ .paint{display:none}
+ #give{background:var(--a)}#get{background:var(--b);order:3}
+ fieldset{padding:2rem 5vw}
+ .meet{order:2;align-self:center;margin:1rem 0}
+}
+h2{font:clamp(2rem,5.4vw,4.5rem)/1.1 "Dela Gothic One",Impact,sans-serif;margin-bottom:2rem}
+section{padding:12vh 5vw}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+.venn{position:sticky;top:20vh;height:50vh;isolation:isolate}
+.venn i{position:absolute;top:20%;width:58%;aspect-ratio:1;border-radius:50%;background:var(--a);left:0}
+.venn i+i{background:var(--b);left:auto;right:0}
+.venn b{position:absolute;left:50%;top:20%;width:34%;aspect-ratio:1;translate:-50% 35%;border-radius:50%;background:var(--v)}
+#boom{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#0c0620}
+#boom[open]{animation:none}
+.hero{position:absolute;bottom:0;width:min(24vw,170px);height:38vh;border-radius:99px 99px 0 0;background:var(--a);left:4vw}
+.hero::before{content:"";position:absolute;bottom:102%;left:22%;width:56%;aspect-ratio:1;border-radius:50%;background:var(--a)}
+.hero.r{left:auto;right:4vw;background:var(--b)}.hero.r::before{background:var(--b)}
+.orb{position:absolute;top:42%;left:50%;width:120px;height:120px;margin:-60px;border-radius:50%;background:var(--a)}
+.orb.r{background:var(--b)}
+.orb.v{background:var(--v);opacity:0}
+#skip{position:absolute;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;background:#fff;color:#0c0620}
+.step{min-height:55vh}
+.step h3,.pair b{font:clamp(1.4rem,2.6vw,2.2rem)/1.2 "Dela Gothic One",Impact,sans-serif;margin-bottom:.8rem;display:block}
+.map{position:relative;height:560px;max-width:1000px;margin:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map line{stroke:var(--ink);stroke-width:1.5;opacity:.2;transition:opacity .25s}
+.map line.on{opacity:1;stroke:var(--b);stroke-width:4}
+.map button{position:absolute;translate:-50% -50%;border:0;border-radius:99px;padding:.8rem 1.2rem;background:var(--a);color:#fff;font:600 1.05rem "Golos Text",system-ui,sans-serif;cursor:pointer}
+.map button:nth-of-type(even),.map button.on{background:var(--b)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pair{position:sticky;top:12vh;display:grid;grid-template-columns:1fr 1fr;min-height:46vh;max-width:900px;margin:0 auto 14vh;border-radius:2rem;overflow:hidden;color:#fff}
+.pair:nth-of-type(2){top:16vh}.pair:nth-of-type(3){top:20vh}
+.pair div{background:var(--a);padding:2rem}.pair div+div{background:var(--b)}
+.end{text-align:center;overflow:hidden}
+.end h2{font-size:clamp(3rem,13vw,11rem)}
+.end h2 span{display:block}.end h2 span:first-child{color:var(--a)}.end h2 span+span{color:var(--b)}
+.end a{display:inline-block;padding:1.1rem 2.2rem;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem 5vw}
+@media (max-width:760px){.how{display:block}.venn{top:0;height:44vw;z-index:2;background:var(--bg)}.venn i{top:0;width:44vw;left:12%}.venn i+i{left:auto;right:12%}.step{min-height:40vh;padding-top:2rem}.pair div{padding:1.2rem}.pair b{font-size:1.1rem}}
+.btn{border:0;border-radius:99px;padding:.7rem 1.3rem;background:var(--ink);color:var(--bg);font:600 1rem "Golos Text",system-ui,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.meet .btn,.step .btn{margin-top:1rem}
+dialog{margin:auto 1rem 1rem auto;width:min(400px,calc(100% - 2rem));border:2px solid var(--ink);border-radius:1.5rem;padding:1rem;background:var(--bg);color:var(--ink)}
+dialog[open]{animation:up .45s cubic-bezier(.2,1.3,.4,1)}
+dialog::backdrop{background:rgba(36,16,28,.5)}
+.top,.send{display:flex;gap:.5rem;justify-content:space-between;align-items:center}
+#log{height:min(38vh,320px);overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;padding:1rem 0}
+#log p{max-width:82%;padding:.6rem .9rem;border-radius:1.1rem 1.1rem 1.1rem .2rem;background:var(--b);color:#fff;animation:up .35s ease-out;overflow-wrap:anywhere}
+#log p.me{align-self:flex-end;background:var(--a);border-radius:1.1rem 1.1rem .2rem 1.1rem}
+.times{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
+.times button{border:2px solid var(--ink);border-radius:99px;background:none;color:inherit;padding:.3rem .8rem;font:inherit;cursor:pointer}
+.send input{flex:1;min-width:0;border:2px solid var(--ink);border-radius:99px;padding:.6rem 1rem;background:none;color:inherit;font:inherit}
+body::before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.curtain{position:fixed;z-index:30;top:0;bottom:0;left:0;width:50%;background:var(--a);pointer-events:none;animation:open 1s .35s cubic-bezier(.8,0,.2,1) forwards}
+.curtain+.curtain{left:50%;background:var(--b);--to:101%}
+@keyframes open{to{transform:translateX(var(--to,-101%));visibility:hidden}}
+.ch{display:inline-block;animation:rise .7s cubic-bezier(.2,1.4,.4,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(70%) rotate(14deg)}}
+.meet{box-shadow:10px 10px 0 var(--ink)}
+.pair{box-shadow:0 14px 0 var(--ink);transition:grid-template-columns .5s cubic-bezier(.2,1,.3,1),transform .25s}
+.pair:has(div:first-child:hover){grid-template-columns:1.6fr 1fr}.pair:has(div+div:hover){grid-template-columns:1fr 1.6fr}
+.pair b{transition:transform .35s cubic-bezier(.2,1.6,.4,1);transform-origin:left}.pair div:hover b{transform:scale(1.25) rotate(-4deg)}
+.btn,.end a{box-shadow:0 5px 0 var(--v)}.btn:active,.end a:active{translate:0 5px;box-shadow:none}
+.map button{box-shadow:0 6px 0 var(--ink);transition:scale .3s cubic-bezier(.2,1.8,.4,1)}.map button:hover{scale:1.2}
+.own{margin-top:.9rem;width:min(100%,18rem);border:0;border-bottom:2px dashed #fff;background:none;color:#fff;font:inherit;padding:.4rem 0}.own::placeholder{color:#fff;opacity:.8}
+.tape{overflow:hidden;padding:4vh 0;font:clamp(2.2rem,7vw,6rem)/1.5 "Dela Gothic One",Impact,sans-serif;white-space:nowrap;color:#fff}
+.tape div{background:var(--a);rotate:-2deg;width:110%;margin-left:-5%}.tape div+div{background:var(--b);rotate:2deg;margin-top:-.4em}
+.tape span{display:inline-block}
+.cur{position:fixed;z-index:25;left:0;top:0;width:18px;height:18px;margin:-9px;border-radius:50%;background:var(--a);pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s}
+.cur.r{background:var(--b)}.cur.hot{width:44px;height:44px;margin:-22px;background:var(--v);opacity:.6}
+@media (prefers-reduced-motion:reduce){.curtain,.cur{display:none}}
+.prog{position:fixed;z-index:26;top:env(safe-area-inset-top,0px);left:0;width:50%;height:6px;background:var(--a);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.prog+.prog{left:50%;background:var(--b);transform-origin:right}
+.prog.full{background:var(--v)}
+#lucky,.end a{transition:translate .3s cubic-bezier(.2,1.6,.4,1)}
+.chips input:checked+span{animation:pop .45s cubic-bezier(.2,2,.4,1)}
+@keyframes pop{from{scale:.75}}
+.word{display:flex;flex-wrap:wrap;justify-content:center;padding:4vh 2vw 0;font:clamp(3rem,11vw,10rem)/1.1 "Dela Gothic One",Impact,sans-serif;color:var(--a)}
+.word>span{display:flex;margin:0 .15em}.word>span+span{color:var(--b)}
+.word i{font-style:normal;display:inline-block;transition:translate .3s cubic-bezier(.2,2,.4,1),color .2s}
+.word i:hover{translate:0 -.18em;color:var(--v)}
+header>*{animation:drop .8s 1.1s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes drop{from{opacity:0;translate:0 -40px}}
+.chips label{animation:drop .6s cubic-bezier(.2,1.6,.4,1) backwards}
+.chips label:nth-child(1){animation-delay:1.4s}.chips label:nth-child(2){animation-delay:1.48s}.chips label:nth-child(3){animation-delay:1.56s}.chips label:nth-child(4){animation-delay:1.64s}.chips label:nth-child(5){animation-delay:1.72s}.chips label:nth-child(6){animation-delay:1.8s}
+.own{animation:drop .6s 1.9s backwards}
+.blank span{animation:bob 2.4s ease-in-out infinite alternate}#get .blank span{animation-delay:-1.2s}
+.meet{animation:bob 3s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -8px}}
+.venn i,.venn b{animation:breathe 3.5s ease-in-out infinite alternate}.venn i+i{animation-delay:-1.7s}.venn b{animation-duration:2s}
+@keyframes breathe{to{scale:1.08}}
+.end a{animation:pulse 1.8s ease-in-out infinite alternate}
+@keyframes pulse{to{scale:1.07}}
+.step h3{transition:translate .3s,color .3s}.step:hover h3{translate:12px 0;color:var(--a)}
+.trail{position:fixed;z-index:23;left:0;top:0;border-radius:50%;pointer-events:none;opacity:0}
+.tip{position:fixed;z-index:27;left:0;top:0;max-width:240px;padding:.45rem .9rem;border-radius:99px 99px 99px 4px;background:var(--ink);color:var(--bg);font-weight:600;font-size:.9rem;pointer-events:none;opacity:0;transition:opacity .25s}
+.tip.on{opacity:1}.tip span{display:block;animation:pop .35s cubic-bezier(.2,2,.4,1)}
+.tip.dock{left:50%;top:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:max-content;max-width:90vw}
+.ring{position:fixed;z-index:24;width:30px;height:30px;margin:-15px;border:4px solid var(--a);border-radius:50%;pointer-events:none}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.95)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="curtain" aria-hidden="true"></div><div class="curtain" aria-hidden="true"></div>
+<header><span>Study Together</span><button type="button" class="btn" id="lucky">Случайная пара</button></header>
+<main>
+ <div class="paint" aria-hidden="true"><i></i><i></i></div>
+ <fieldset id="give"><legend>Я научу</legend><p class="blank"><span>чему?</span></p><div class="chips"></div><input class="own" data-side="give" maxlength="30" aria-label="Свой навык, которому научу" placeholder="Своё: шахматам + Enter"></fieldset>
+ <fieldset id="get"><legend>Хочу научиться</legend><p class="blank"><span>чему?</span></p><div class="chips"></div><input class="own" data-side="get" maxlength="30" aria-label="Свой навык, которому хочу научиться" placeholder="Своё: шитью + Enter"></fieldset>
+ <div class="meet" aria-live="polite"><strong>Выберите по одному навыку с каждой стороны</strong><small>И мы покажем, с кем можно обменяться.</small></div>
+</main>
+<div class="tape" aria-hidden="true"><div><span>английский ⇄ гитара ⇄ код ⇄ кухня ⇄ дизайн ⇄ танцы</span></div><div><span>фото ⇄ испанский ⇄ шахматы ⇄ вокал ⇄ шитьё ⇄ рисунок</span></div></div>
+<section aria-labelledby="h-how">
+ <h2 id="h-how">Как это работает</h2>
+ <button type="button" class="btn" id="again" style="margin-bottom:1rem">Запустить слияние</button>
+ <div class="how">
+  <div class="venn" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div>
+   <div class="step"><h3>1. Расскажите о себе</h3><p>Что умеете и чему хотите научиться. Диплом не нужен: хватит того, что вы готовы объяснить.</p></div>
+   <div class="step"><h3>2. Найдите свою половину</h3><p>Мы ищем человека, которому нужно ваше умение и который владеет тем, что нужно вам.</p></div>
+   <div class="step"><h3>3. Учите по очереди</h3><p>Договоритесь о времени: сегодня объясняете вы, в следующий раз партнёр.</p><button type="button" class="btn" data-chat>Открыть демо-чат</button></div>
+  </div>
+ </div>
+</section>
+<section aria-labelledby="h-map">
+ <h2 id="h-map">Всё связано со всем</h2>
+ <p>Нажмите на тему, чтобы увидеть, с чем её можно обменять. Связи показаны для примера.</p>
+ <div class="map"><svg aria-hidden="true"></svg></div>
+</section>
+<section aria-labelledby="h-pairs">
+ <h2 id="h-pairs">Как могут выглядеть пары</h2>
+ <p style="margin-bottom:2rem">Это демо: люди и истории придуманы.</p>
+ <article class="pair"><div><b>Алина</b>учит английскому, по часу в неделю разбирает с партнёром живую речь.</div><div><b>Марк</b>учит готовить: от яичницы до домашней пасты.</div></article>
+ <article class="pair"><div><b>Тимур</b>учит программированию и помогает сделать первую страницу.</div><div><b>Соня</b>учит играть на гитаре: три аккорда и первая песня.</div></article>
+ <article class="pair"><div><b>Даня</b>учит дизайну и разбирает чужие макеты.</div><div><b>Вера</b>учит испанскому через разговоры о кино.</div></article>
+</section>
+<section class="end">
+ <h2><span>Вы мне,</span><span>я вам</span></h2>
+ <a href="#give">Найти свою пару</a>
+</section>
+<div class="word" aria-hidden="true"><span><i>S</i><i>t</i><i>u</i><i>d</i><i>y</i></span><span><i>T</i><i>o</i><i>g</i><i>e</i><i>t</i><i>h</i><i>e</i><i>r</i></span></div>
+<footer><span>Study Together, 2026</span><span>Демо-версия: регистрация пока не работает</span></footer>
+<dialog id="boom" aria-label="Слияние двух навыков">
+ <div class="hero"></div><div class="hero r"></div>
+ <div class="orb"></div><div class="orb r"></div><div class="orb v"></div>
+ <button type="button" class="btn" id="skip">Пропустить</button>
+</dialog>
+<dialog id="chat" aria-labelledby="who" data-lenis-prevent>
+ <div class="top"><strong id="who"></strong><button type="button" class="btn" id="close">Закрыть</button></div>
+ <div id="log" role="log"></div>
+ <div class="times" aria-label="Предложить время урока"><button type="button">Сегодня вечером</button><button type="button">Завтра в 19:00</button><button type="button">В субботу</button></div>
+ <div class="send"><input id="text" aria-label="Сообщение" placeholder="Напишите сообщение" autocomplete="off"><button type="button" class="btn" id="go">Отправить</button></div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+const skills=["английскому","испанскому","программированию","дизайну","игре на гитаре","готовить"];
+const names=["Алина","Марк","Тимур","Соня","Даня","Вера"];
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anim=!still&&window.gsap;
+const pick={give:null,get:null};
+const meet=document.querySelector(".meet");
+for(const id of ["give","get"]){
+  document.querySelector("#"+id+" .chips").innerHTML=skills.map((s,i)=>`<label><input type="radio" name="${id}" value="${i}"><span>${s}</span></label>`).join("");
+}
+function fly(from){
+  const a=from.getBoundingClientRect(),b=meet.getBoundingClientRect();
+  const el=document.createElement("div");
+  el.className="fly";el.textContent=from.textContent;document.body.append(el);
+  gsap.fromTo(el,{left:a.left,top:a.top},{left:b.left+b.width/2-a.width/2,top:b.top+20,opacity:0,duration:.8,ease:"power3.inOut",onComplete:()=>el.remove()});
+}
+document.querySelector("main").addEventListener("change",e=>{
+  if(e.target.type!=="radio")return;
+  const side=e.target.name,i=+e.target.value;
+  pick[side]=i;
+  const other=side==="give"?"get":"give";
+  document.querySelectorAll(`input[name="${other}"]`).forEach(r=>r.disabled=+r.value===i);
+  const word=document.querySelector(`#${side} .blank span`);
+  word.textContent=skills[i];
+  if(anim)gsap.fromTo(word,{x:side==="give"?-60:60,opacity:0},{x:0,opacity:1,duration:.6,ease:"back.out(1.6)"});
+  if(pick.give===null||pick.get===null)return;
+  meet.innerHTML=`<strong>${names[pick.get%6]} научит вас ${skills[pick.get]}</strong><p>Взамен хочет научиться ${skills[pick.give]}.</p><small>Это демо-пара, а не настоящий пользователь.</small><button type="button" class="btn" data-chat>Написать</button>`;
+  document.querySelector(".paint").classList.add("met");
+  const panels=document.querySelectorAll(".paint i");
+  if(window.gsap)gsap.to(panels,{scaleX:1.22,duration:still?0:1.1,ease:"expo.inOut"});
+  if(anim){
+    document.querySelectorAll("input:checked+span").forEach(fly);
+    setTimeout(burst,700);
+    gsap.fromTo(meet,{scale:.85,y:30},{scale:1,y:0,delay:.5,duration:.7,ease:"back.out(1.8)"});
+  }
+});
+
+const chat=document.querySelector("#chat"),log=document.querySelector("#log"),text=document.querySelector("#text");
+const answers=["Здорово! А какой у вас уровень?","Мне подходит. Начнём с малого, минут на сорок?","Отлично. Что хотите уметь через месяц?"];
+let turn=0,timer;
+function say(msg,me){
+  const p=document.createElement("p");p.textContent=msg;if(me)p.className="me";
+  log.append(p);log.scrollTop=log.scrollHeight;return p;
+}
+function reply(msg){
+  clearTimeout(timer);log.querySelector(".typing")?.remove();
+  say("печатает…").className="typing";
+  timer=setTimeout(()=>{log.querySelector(".typing")?.remove();say(msg)},1100);
+}
+function openChat(){
+  const i=pick.get??0;
+  clearTimeout(timer);log.textContent="";turn=0;
+  document.querySelector("#who").textContent=names[i%6]+", демо-чат";
+  chat.showModal();
+  reply(`Привет! Я могу научить вас ${skills[i]}. Когда вам удобно?`);
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-chat]"))openChat()});
+function send(){
+  const v=text.value.trim();if(!v)return;
+  say(v,true);text.value="";reply(answers[turn++%answers.length]);
+}
+document.querySelector("#go").onclick=send;
+text.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)send()};
+document.querySelector("#close").onclick=()=>chat.close();
+document.querySelector(".times").onclick=e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  const when=e.target.textContent;
+  say("Давайте урок: "+when.toLowerCase(),true);reply("Договорились! Урок в демо-календаре: "+when.toLowerCase()+".");
+};
+document.querySelector("#lucky").onclick=()=>{
+  const a=Math.floor(Math.random()*skills.length);
+  const b=(a+1+Math.floor(Math.random()*(skills.length-1)))%skills.length;
+  document.querySelectorAll(".chips input").forEach(r=>{r.disabled=false;r.checked=false});
+  pick.give=pick.get=null;
+  scrollTo(0,0);
+  for(const [side,v] of [["give",a],["get",b]]){
+    const r=document.querySelector(`input[name="${side}"][value="${v}"]`);
+    r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}));
+  }
+};
+
+document.querySelectorAll(".own").forEach(inp=>inp.onchange=()=>{
+  const v=inp.value.replace(/[<>&]/g,"").trim().toLowerCase();if(!v)return;
+  let n=skills.indexOf(v);
+  if(n<0){
+    n=skills.push(v)-1;
+    for(const id of ["give","get"]){
+      const l=document.createElement("label");
+      l.innerHTML=`<input type="radio" name="${id}" value="${n}"><span></span>`;
+      l.lastChild.textContent=v;document.querySelector("#"+id+" .chips").append(l);
+    }
+  }
+  const r=document.querySelector(`input[name="${inp.dataset.side}"][value="${n}"]`);
+  if(!r.disabled){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}));inp.value=""}
+});
+let delay=.9;
+document.querySelectorAll("legend").forEach(g=>{
+  g.setAttribute("aria-label",g.textContent);
+  g.innerHTML=g.textContent.split(" ").map(w=>`<span aria-hidden="true" style="white-space:nowrap">${[...w].map(c=>`<span class="ch" style="animation-delay:${(delay+=.04).toFixed(2)}s">${c}</span>`).join("")}</span>`).join(" ");
+});
+if(!still&&matchMedia("(pointer: fine)").matches){
+  const dots=["cur","cur r"].map(c=>{const d=document.createElement("div");d.className=c;d.style.opacity=0;document.body.append(d);return{d,x:0,y:0}});
+  let mx=0,my=0,hot=false;
+  addEventListener("pointermove",e=>{
+    mx=e.clientX;my=e.clientY;hot=!!e.target.closest("a,button,label");
+    dots.forEach(o=>{o.d.style.opacity="";o.d.classList.toggle("hot",hot)});
+  });
+  (function follow(){
+    dots.forEach((o,i)=>{
+      const k=i?.14:.24,t=performance.now()/260+i*Math.PI,rad=hot?0:15;
+      const dx=mx+Math.cos(t)*rad-o.x,dy=my+Math.sin(t)*rad-o.y;
+      o.x+=dx*k;o.y+=dy*k;
+      const v=hot?0:Math.min(Math.hypot(dx,dy)/90,1);
+      o.d.style.transform=`translate(${o.x}px,${o.y}px) rotate(${Math.atan2(dy,dx)}rad) scale(${1+v},${1-v*.5})`;
+    });
+    requestAnimationFrame(follow);
+  })();
+  document.querySelectorAll(".pair").forEach(c=>{
+    c.onpointermove=e=>{const b=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*10}deg)`};
+    c.onpointerleave=()=>c.style.transform="";
+  });
+}
+
+const bars=[0,1].map(()=>{const d=document.createElement("div");d.className="prog";d.setAttribute("aria-hidden","true");document.body.append(d);return d});
+function progress(){
+  const p=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight));
+  bars.forEach(b=>{b.style.transform=`scaleX(${p})`;b.classList.toggle("full",p>.99)});
+}
+addEventListener("scroll",progress,{passive:true});
+if(!still&&matchMedia("(pointer: fine)").matches)document.querySelectorAll("#lucky,.end a").forEach(el=>{
+  el.onpointermove=e=>{const b=el.getBoundingClientRect();el.style.translate=`${(e.clientX-b.left-b.width/2)*.25}px ${(e.clientY-b.top-b.height/2)*.4}px`};
+  el.onpointerleave=()=>el.style.translate="";
+});
+
+function burst(){
+  const r=meet.getBoundingClientRect();
+  for(let i=0;i<28;i++){
+    const d=document.createElement("i"),s=8+Math.random()*14,a=i/28*Math.PI*2,far=120+Math.random()*180;
+    d.setAttribute("aria-hidden","true");
+    d.style.cssText=`position:fixed;z-index:24;pointer-events:none;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:${s}px;height:${s}px;border-radius:${i%2?"50%":"3px"};background:var(--${["a","b","v"][i%3]})`;
+    document.body.append(d);
+    d.animate([{transform:"none"},{transform:`translate(${Math.cos(a)*far}px,${Math.sin(a)*far+90}px) rotate(${far*3}deg) scale(0)`}],{duration:900+Math.random()*500,easing:"cubic-bezier(.1,.8,.3,1)",fill:"forwards"}).onfinish=()=>d.remove();
+  }
+}
+if(!still){
+  const fine=matchMedia("(pointer: fine)").matches;
+  const tip=document.createElement("div");tip.className=fine?"tip":"tip dock";tip.setAttribute("aria-hidden","true");document.body.append(tip);
+  let said="",px=-99,py=-99,el=document.body;
+  const hints=[[".chips label","Выбрать этот навык"],[".own","Впишите своё и нажмите Enter"],["[data-chat]","Открыть демо-чат"],["#lucky","Испытать удачу"],["#again","Посмотреть слияние"],[".map button","Показать связи"],[".pair","Это демо-пара"],[".end a","Наверх, за парой"],["main",()=>pick.give===null?"Чему вы научите?":pick.get===null?"А чему хотите научиться?":"Пара есть, напишите ей"],[".how","Листайте: три шага"],["[aria-labelledby=h-map]","Нажмите на любую тему"],[".tape","Всё меняется на всё"],[".end","Ваша очередь"]];
+  const guide=()=>{
+    const h=hints.find(([s])=>el.closest(s));
+    const msg=h?(typeof h[1]==="function"?h[1]():h[1]):"";
+    if(msg!==said){said=msg;const s=document.createElement("span");s.textContent=msg;tip.replaceChildren(s)}
+    tip.classList.toggle("on",!!msg);
+  };
+  document.addEventListener("change",()=>setTimeout(guide,50));
+  addEventListener("scroll",()=>{el=document.elementFromPoint(fine&&px>0?px:innerWidth/2,fine&&py>0?py:innerHeight/2)||el;guide()},{passive:true});
+  addEventListener("pointerdown",e=>{
+    for(const [i,c] of ["a","b"].entries()){
+      const r=document.createElement("i");r.className="ring";r.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;border-color:var(--${c})`;document.body.append(r);
+      r.animate([{scale:.3,opacity:1},{scale:3.5,opacity:0}],{duration:600,delay:i*120,easing:"ease-out",fill:"both"}).onfinish=()=>r.remove();
+    }
+  });
+  if(fine){
+    const tail=Array.from({length:12},(_,i)=>{
+      const d=document.createElement("i"),s=13-i*.8;d.className="trail";
+      d.style.cssText=`width:${s}px;height:${s}px;margin:${-s/2}px;background:var(--${i%2?"b":"a"})`;
+      document.body.append(d);return{d,x:0,y:0};
+    });
+    let tx=0,ty=0;
+    addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY;el=e.target;guide();tail.forEach((o,i)=>o.d.style.opacity=.75-i*.05)});
+    (function move(){
+      let x=px,y=py;
+      tail.forEach(o=>{o.x+=(x-o.x)*.35;o.y+=(y-o.y)*.35;o.d.style.translate=`${o.x}px ${o.y}px`;x=o.x;y=o.y});
+      const left=px>innerWidth-270;
+      tx+=(px+(left?-tip.offsetWidth-24:28)-tx)*.18;ty+=(py+24-ty)*.18;
+      tip.style.transform=`translate(${tx}px,${ty}px)`;
+      requestAnimationFrame(move);
+    })();
+  }else guide();
+}
+const map=document.querySelector(".map"),svg=map.querySelector("svg");
+const spots=[["английский",22,8],["код",74,16],["дизайн",36,30],["гитара",78,42],["кухня",20,52],["испанский",66,66],["фото",28,80],["танцы",72,92]];
+const links=[[0,1],[0,4],[1,2],[1,3],[2,6],[2,4],[3,5],[3,7],[4,5],[5,7],[6,7],[0,2]];
+const lines=links.map(()=>svg.appendChild(document.createElementNS("http://www.w3.org/2000/svg","line")));
+const nodes=spots.map(([name,x,y],n)=>{
+  const b=document.createElement("button");b.type="button";b.textContent=name;b.style.cssText=`left:${x}%;top:${y}%`;
+  b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{
+    nodes.forEach((o,k)=>{o.classList.toggle("on",k===n||links.some(l=>l.includes(k)&&l.includes(n)));o.setAttribute("aria-pressed",String(k===n))});
+    lines.forEach((l,k)=>l.classList.toggle("on",links[k].includes(n)));
+  };
+  map.append(b);return b;
+});
+let seen=false;
+function draw(t){
+  const move=still?0:8;
+  nodes.forEach((b,i)=>b.style.transform=`translate(${Math.sin(t/1400+i)*move}px,${Math.cos(t/1700+i*2)*move}px)`);
+  lines.forEach((l,k)=>links[k].forEach((n,end)=>{
+    l.setAttribute("x"+(end+1),spots[n][1]/100*map.clientWidth+Math.sin(t/1400+n)*move);
+    l.setAttribute("y"+(end+1),spots[n][2]/100*map.clientHeight+Math.cos(t/1700+n*2)*move);
+  }));
+  if(seen&&!still)requestAnimationFrame(draw);
+}
+draw(0);
+new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(draw)}).observe(map);
+addEventListener("resize",()=>draw(0));
+
+const boomBox=document.querySelector("#boom");
+let show;
+function boom(){
+  if(!window.gsap||chat.open||boomBox.open)return;
+  boomBox.showModal();
+  const q=s=>boomBox.querySelectorAll(s),x=innerWidth*.34;
+  show?.kill();
+  gsap.set(q(".hero,.orb"),{clearProps:"all"});
+  show=gsap.timeline({onComplete:()=>boomBox.close()})
+    .from(q(".hero"),{xPercent:i=>i?150:-150,duration:.7,ease:"back.out(1.4)"})
+    .fromTo(q(".orb:not(.v)"),{x:i=>i?x:-x,scale:0},{scale:1.2,duration:.6,ease:"back.out(2)"})
+    .to(q(".orb:not(.v)"),{x:0,rotation:i=>i?-360:360,duration:.9,ease:"power3.in"},"+=.2")
+    .to(q(".orb.v"),{opacity:1,scale:2.4,duration:.5,ease:"back.out(2)"})
+    .to(q(".orb:not(.v)"),{opacity:0,duration:.2},"<")
+    .to(q(".orb.v"),{scale:1.6,duration:.4,ease:"power2.in"},"+=.2")
+    .to(q(".orb.v"),{scale:22,duration:.9,ease:"expo.in"})
+    .to(q(".orb.v"),{opacity:0,duration:.5});
+}
+document.querySelector("#skip").onclick=()=>boomBox.close();
+boomBox.onclose=()=>show?.kill();
+document.querySelector("#again").onclick=boom;
+
+if(anim&&window.ScrollTrigger){
+  ScrollTrigger.create({trigger:".how",start:"center 55%",once:true,onEnter:boom});
+  gsap.fromTo(".venn b",{opacity:0,scale:.3},{opacity:1,scale:1.15,ease:"none",scrollTrigger:{trigger:".how",start:"top 60%",end:"bottom 80%",scrub:true}});
+  gsap.registerPlugin(ScrollTrigger);
+  const lean=gsap.utils.toArray(".tape div,.pair b,.step h3");
+  ScrollTrigger.create({onUpdate:s=>{
+    gsap.to(lean,{skewY:gsap.utils.clamp(-5,5,s.getVelocity()/350),duration:.2,overwrite:"auto",onComplete:()=>gsap.to(lean,{skewY:0,duration:.6,ease:"elastic.out(1,.4)"})});
+  }});
+  document.querySelectorAll("section>p,footer span").forEach(el=>gsap.from(el,{y:30,opacity:0,duration:.7,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 98%"}}));
+  gsap.from(".word i",{yPercent:120,rotation:25,opacity:0,stagger:.05,duration:.8,ease:"back.out(2)",scrollTrigger:{trigger:".word",start:"top 95%"}});
+  document.querySelectorAll(".pair").forEach(c=>gsap.from(c.children,{xPercent:i=>i?101:-101,duration:.9,ease:"expo.out",scrollTrigger:{trigger:c,start:"top 80%"}}));
+  document.querySelectorAll(".step").forEach(s=>gsap.from(s,{x:50,opacity:0,duration:.8,ease:"power3.out",scrollTrigger:{trigger:s,start:"top 85%"}}));
+  ScrollTrigger.create({trigger:map,start:"top 70%",once:true,onEnter:()=>{
+    nodes.forEach((b,i)=>b.animate({scale:[0,1]},{duration:600,delay:i*90,easing:"cubic-bezier(.2,1.8,.4,1)",fill:"backwards"}));
+    gsap.from(svg,{opacity:0,duration:1,delay:.6});
+  }});
+  gsap.fromTo(".tape span",{xPercent:i=>i?-35:0},{xPercent:i=>i?0:-35,ease:"none",scrollTrigger:{trigger:".tape",start:"top bottom",end:"bottom top",scrub:.6}});
+  document.querySelectorAll("section h2:not(.end h2)").forEach(h=>gsap.from(h,{yPercent:80,rotation:4,opacity:0,duration:.9,ease:"back.out(1.7)",scrollTrigger:{trigger:h,start:"top 90%"}}));
+  gsap.fromTo(".venn i",{xPercent:i=>i?12:-12},{xPercent:i=>i?-22:22,ease:"none",scrollTrigger:{trigger:".how",start:"top 60%",end:"bottom 80%",scrub:true}});
+  gsap.fromTo(".end h2 span",{xPercent:i=>i?40:-40},{xPercent:0,ease:"none",scrollTrigger:{trigger:".end",start:"top bottom",end:"center 55%",scrub:true}});
+}
+if(!still&&window.Lenis){
+  const lenis=new Lenis({anchors:true});
+  const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};
+  requestAnimationFrame(raf);
+  if(window.ScrollTrigger)lenis.on("scroll",ScrollTrigger.update);
+}
+</script>
+</body>
+</html>
